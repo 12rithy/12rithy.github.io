@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://12rithy.github.io/sitemap.xml
