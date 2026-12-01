@@ -100,9 +100,13 @@
   .download svg { width: 22px; height: 22px; }
   .meta { color: var(--muted); font-size: .92rem; margin: 14px 0 0; }
   .meta strong { color: var(--text); font-weight: 600; }
-  .brew { margin-top: 26px; font-size: .92rem; color: var(--muted); }
-  .brew strong { color: var(--text); font-weight: 600; }
-  .brew .meta { margin-top: 8px; }
+  /* The recommended way, tinted as the home page's special-feature card: the badge's blue. */
+  .brew { margin-top: 26px; font-size: .92rem; color: var(--text); background: var(--badge-bg); border: 1px solid color-mix(in srgb, var(--badge) 22%, transparent); border-radius: 20px; padding: 16px 18px; }
+  .brew .badge { background: var(--badge); color: var(--badge-bg); font-size: .78rem; padding: 2px 12px; margin: 0 0 10px; }
+  .brew p { margin: 0; line-height: 1.55; }
+  .brew pre { background: var(--window); border-color: color-mix(in srgb, var(--badge) 18%, transparent); margin-top: 12px; }
+  .brew .meta { margin-top: 10px; color: var(--text); opacity: .8; }
+  .brew a { color: var(--badge); font-weight: 600; }
   pre, code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .86rem; }
   pre { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 12px 16px; margin: 8px 0 0; overflow-x: auto; color: var(--text); }
 
@@ -226,7 +230,8 @@
     </p>
     <div class="brew">
       <!-- Recommended: Kdam has no network to check for updates, and Homebrew brings them with brew upgrade. -->
-      <span lang="en"><strong>Recommended:</strong> install with Homebrew, and new versions come with <code>brew upgrade</code>, without coming back to this page.</span><span lang="km"><strong>ណែនាំ៖</strong> ដំឡើងដោយ Homebrew ហើយកំណែថ្មីៗមកជាមួយ <code>brew upgrade</code> ដោយមិនចាំបាច់ត្រឡប់មកទំព័រនេះវិញ។</span>
+      <span class="badge"><span lang="en">Recommended</span><span lang="km">ណែនាំ</span></span>
+      <p><span lang="en">Install with Homebrew, and new versions come with <code>brew upgrade</code>, without coming back to this page.</span><span lang="km">ដំឡើងដោយ Homebrew ហើយកំណែថ្មីៗមកជាមួយ <code>brew upgrade</code> ដោយមិនចាំបាច់ត្រឡប់មកទំព័រនេះវិញ។</span></p>
       <pre>brew trust 12rithy/kdam
 brew install --cask 12rithy/kdam/kdam</pre>
       <p class="meta"><span lang="en">New to Homebrew? Get it at <a href="https://brew.sh">brew.sh</a>.</span><span lang="km">មិនទាន់មាន Homebrew ទេ? ទាញយកនៅ <a href="https://brew.sh">brew.sh</a>។</span></p>
