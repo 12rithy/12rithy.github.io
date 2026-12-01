@@ -101,6 +101,8 @@
   .meta { color: var(--muted); font-size: .92rem; margin: 14px 0 0; }
   .meta strong { color: var(--text); font-weight: 600; }
   .brew { margin-top: 26px; font-size: .92rem; color: var(--muted); }
+  .brew strong { color: var(--text); font-weight: 600; }
+  .brew .meta { margin-top: 8px; }
   pre, code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .86rem; }
   pre { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 12px 16px; margin: 8px 0 0; overflow-x: auto; color: var(--text); }
 
@@ -214,18 +216,20 @@
       <span lang="km">វាយខ្មែរលឿននៅលើ Mac៖ ពាក្យណែនាំនៅក្រោមអត្ថបទរបស់អ្នក ក្នុងគ្រប់កម្មវិធី។</span>
     </p>
     <!-- The package is a release asset of the public tap repo, the same file Homebrew installs. -->
-    <a class="download" href="https://github.com/12rithy/homebrew-kdam/releases/download/v1.0/Kdam-1.0.pkg">
+    <a class="download" href="https://github.com/12rithy/homebrew-kdam/releases/download/v1.1/Kdam-1.1.pkg">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
       <span lang="en">Download for Mac</span><span lang="km">ទាញយកសម្រាប់ Mac</span>
     </a>
     <p class="meta">
-      <span lang="en"><strong>Version 1.0</strong> · 13 MB · macOS 14 or later · Apple silicon (M1 or later)<br>Free, no ads, no account.</span>
-      <span lang="km"><strong>កំណែ 1.0</strong> · 13 MB · macOS 14 ឡើងទៅ · Apple silicon (M1 ឡើងទៅ)<br>ឥតគិតថ្លៃ គ្មានការផ្សាយពាណិជ្ជកម្ម គ្មានគណនី។</span>
+      <span lang="en"><strong>Version 1.1</strong> · 14 MB · macOS 14 or later · Apple silicon (M1 or later)<br>Free, no ads, no account.</span>
+      <span lang="km"><strong>កំណែ 1.1</strong> · 14 MB · macOS 14 ឡើងទៅ · Apple silicon (M1 ឡើងទៅ)<br>ឥតគិតថ្លៃ គ្មានការផ្សាយពាណិជ្ជកម្ម គ្មានគណនី។</span>
     </p>
     <div class="brew">
-      <span lang="en">Or with Homebrew:</span><span lang="km">ឬដោយ Homebrew៖</span>
+      <!-- Recommended: Kdam has no network to check for updates, and Homebrew brings them with brew upgrade. -->
+      <span lang="en"><strong>Recommended:</strong> install with Homebrew, and new versions come with <code>brew upgrade</code>, without coming back to this page.</span><span lang="km"><strong>ណែនាំ៖</strong> ដំឡើងដោយ Homebrew ហើយកំណែថ្មីៗមកជាមួយ <code>brew upgrade</code> ដោយមិនចាំបាច់ត្រឡប់មកទំព័រនេះវិញ។</span>
       <pre>brew trust 12rithy/kdam
 brew install --cask 12rithy/kdam/kdam</pre>
+      <p class="meta"><span lang="en">New to Homebrew? Get it at <a href="https://brew.sh">brew.sh</a>.</span><span lang="km">មិនទាន់មាន Homebrew ទេ? ទាញយកនៅ <a href="https://brew.sh">brew.sh</a>។</span></p>
     </div>
   </div>
 
@@ -297,8 +301,8 @@ brew install --cask 12rithy/kdam/kdam</pre>
   <h2><span lang="en">Install</span><span lang="km">ដំឡើង</span></h2>
   <p class="sub"><span lang="en">A few minutes, once.</span><span lang="km">តែពីរបីនាទី ម្ដងប៉ុណ្ណោះ។</span></p>
   <ol class="steps">
-    <li><span lang="en">Open <strong>Kdam-1.0.pkg</strong> and follow the installer.</span><span lang="km">បើក <strong>Kdam-1.0.pkg</strong> ហើយធ្វើតាមកម្មវិធីដំឡើង។</span></li>
-    <li><span lang="en">Log out and log back in (the installer's Log Out button).</span><span lang="km">ចាកចេញ ហើយចូលវិញ (ប៊ូតុង Log Out របស់កម្មវិធីដំឡើង)។</span></li>
+    <li><span lang="en">Run the Homebrew commands above, or open <strong>Kdam-1.1.pkg</strong> and follow the installer.</span><span lang="km">ដំណើរការពាក្យបញ្ជា Homebrew ខាងលើ ឬបើក <strong>Kdam-1.1.pkg</strong> ហើយធ្វើតាមកម្មវិធីដំឡើង។</span></li>
+    <li><span lang="en">Log out and log back in (with the package, its Log Out button).</span><span lang="km">ចាកចេញ ហើយចូលវិញ (បើដំឡើងដោយកញ្ចប់ ប្រើប៊ូតុង Log Out របស់វា)។</span></li>
     <li><span lang="en">Open System Settings ▸ Keyboard ▸ Input Sources ▸ Edit…, click +, choose Khmer, and add <strong>Kdam: Khmer</strong> and <strong>Kdam: Khmer (Latin)</strong>.</span><span lang="km">បើក System Settings ▸ Keyboard ▸ Input Sources ▸ Edit… ចុច + ជ្រើស Khmer ហើយបន្ថែម <strong>Kdam: ខ្មែរ</strong> និង <strong>Kdam: ខ្មែរ (ឡាតាំង)</strong>។</span></li>
     <li><span lang="en">Pick Kdam in the input menu in the menu bar, or switch to it with <kbd>⌃ Space</kbd>.</span><span lang="km">ជ្រើស Kdam ពីម៉ឺនុយបញ្ចូលនៅលើរបារម៉ឺនុយ ឬប្ដូរទៅវាដោយ <kbd>⌃ Space</kbd>។</span></li>
   </ol>
@@ -328,8 +332,8 @@ brew install --cask 12rithy/kdam/kdam</pre>
   <div class="faq" style="margin-top:30px">
     <details>
       <summary><span lang="en">How do I update?</span><span lang="km">តើធ្វើបច្ចុប្បន្នភាពយ៉ាងដូចម្ដេច?</span></summary>
-      <p><span lang="en">Download the new version from this page and install it over the old one, then log out and in. With Homebrew: <code>brew upgrade --cask kdam</code>. Kdam never checks for updates itself: it has no network.</span>
-         <span lang="km">ទាញយកកំណែថ្មីពីទំព័រនេះ ហើយដំឡើងពីលើកំណែចាស់ បន្ទាប់មកចាកចេញ ហើយចូលវិញ។ ដោយ Homebrew៖ <code>brew upgrade --cask kdam</code>។ Kdam មិនពិនិត្យរកកំណែថ្មីដោយខ្លួនឯងទេ ព្រោះមិនប្រើប្រាស់បណ្ដាញ។</span></p>
+      <p><span lang="en">With Homebrew (recommended): run <code>brew upgrade --cask kdam</code>, or just <code>brew upgrade</code> with your other apps, then log out and in. Without it, download the new version from this page and install it over the old one, then log out and in. Kdam never checks for updates itself: it has no network.</span>
+         <span lang="km">ដោយ Homebrew (ណែនាំ)៖ ដំណើរការ <code>brew upgrade --cask kdam</code> ឬត្រឹមតែ <code>brew upgrade</code> រួមជាមួយកម្មវិធីផ្សេងទៀតរបស់អ្នក បន្ទាប់មកចាកចេញ ហើយចូលវិញ។ បើគ្មាន Homebrew ទេ សូមទាញយកកំណែថ្មីពីទំព័រនេះ ហើយដំឡើងពីលើកំណែចាស់ បន្ទាប់មកចាកចេញ ហើយចូលវិញ។ Kdam មិនពិនិត្យរកកំណែថ្មីដោយខ្លួនឯងទេ ព្រោះមិនប្រើប្រាស់បណ្ដាញ។</span></p>
     </details>
     <details>
       <summary><span lang="en">Can it type English?</span><span lang="km">តើវាវាយអង់គ្លេសបានទេ?</span></summary>
@@ -361,7 +365,7 @@ brew install --cask 12rithy/kdam/kdam</pre>
     <a href="https://12rithy.github.io/kdam-privacy/support.html"><span lang="en">Support</span><span lang="km">ជំនួយ</span></a> ·
     <a href="https://12rithy.github.io/kdam-privacy/"><span lang="en">Privacy policy</span><span lang="km">គោលការណ៍ឯកជនភាព</span></a> ·
     <a href="mailto:kdam.kb@proton.me">kdam.kb@proton.me</a></p>
-  <p>Kdam-1.0.pkg SHA-256: <code>e87d339c1f11f74579804c1114d2771479e68d802af00afb146b2cd94d3eb7e8</code></p>
+  <p>Kdam-1.1.pkg SHA-256: <code>e14517996a860624d51bac95eb44439f0b8e22fe75a64bf1cdd480375346580d</code></p>
   <p><span lang="en">Set in Kantumruy Pro (SIL Open Font License).</span><span lang="km">ពុម្ពអក្សរ Kantumruy Pro (SIL Open Font License)។</span></p>
 </footer>
 
