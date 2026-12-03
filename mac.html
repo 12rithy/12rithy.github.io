@@ -244,7 +244,7 @@ brew install --cask 12rithy/kdam/kdam</pre>
       <svg width="19" height="14" viewBox="0 0 19 14"><g fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M2.08 5.58A10.5 10.5 0 0 1 16.92 5.58"/><path d="M5.05 8.55A6.3 6.3 0 0 1 13.95 8.55"/></g><path d="M9.5 13.4 7.4 11.3a.5.5 0 0 1 0-.7 3 3 0 0 1 4.2 0 .5.5 0 0 1 0 .7z"/></svg>
       <svg width="27" height="13" viewBox="0 0 27 13"><rect x="0" y="0.5" width="23.5" height="12" rx="3.8"/><path d="M25 4.4c.9.3 1.5 1.1 1.5 2.1s-.6 1.8-1.5 2.1z"/></svg>
       <svg width="17" height="15" viewBox="0 0 17 15"><rect x="0.5" y="0.5" width="16" height="6" rx="3" fill="none" stroke="#fff" stroke-width="1.3"/><circle cx="4" cy="3.5" r="1.9"/><rect x="0" y="8.4" width="17" height="6.6" rx="3.3"/><circle cx="13" cy="11.7" r="1.9" fill="#a39b90"/></svg>
-      <span class="clock"><span>Sun 15 Nov</span><span>9:41 AM</span></span>
+      <span class="clock"><span id="mac-date">Sun 15 Nov</span><span id="mac-time">9:41 AM</span></span>
     </div>
     <div class="window">
       <div class="titlebar"><i></i><i></i><i></i></div>
@@ -398,6 +398,21 @@ brew install --cask 12rithy/kdam/kdam</pre>
         history.replaceState(null, '', '?lang=' + lang + location.hash);
       });
     });
+  })();
+</script>
+<script>
+  // The mock menu bar shows the visitor's own date and time, as a Mac's does, updated each minute.
+  (function () {
+    var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var date = document.getElementById('mac-date'), time = document.getElementById('mac-time');
+    function tick() {
+      var now = new Date(), h = now.getHours(), m = now.getMinutes();
+      date.textContent = days[now.getDay()] + ' ' + now.getDate() + ' ' + months[now.getMonth()];
+      time.textContent = (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? 'AM' : 'PM');
+      setTimeout(tick, 60000 - now.getSeconds() * 1000 - now.getMilliseconds());
+    }
+    tick();
   })();
 </script>
 </body>
