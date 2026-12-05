@@ -207,6 +207,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="1.6"/><path d="M2 19h20l-1.5-4h-17z"/></svg>
         <span><small lang="en">Download for</small><small lang="km">ទាញយកសម្រាប់</small>Mac</span>
       </a>
+      <a class="store mac" href="windows.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M9 20h6M12 16v4" stroke-linecap="round"/></svg>
+        <span><small lang="en">Download for</small><small lang="km">ទាញយកសម្រាប់</small>Windows</span>
+      </a>
     </div>
     <p class="note"><span lang="en">Free. No ads, no account.</span><span lang="km">ឥតគិតថ្លៃ។ គ្មានការផ្សាយពាណិជ្ជកម្ម គ្មានគណនី។</span></p>
   </div>
@@ -238,12 +242,12 @@
       <p><span lang="en">Khmer on the NiDA layout and Khmer with Latin letters, with suggestions right under your text, in every app.</span><span lang="km">អក្សរខ្មែរដូចទៅនឹងប្លង់ស្ដង់ដារ NiDA និងខ្មែរដោយអក្សរឡាតាំង ជាមួយពាក្យណែនាំនៅក្រោមអត្ថបទរបស់អ្នក នៅលើគ្រប់កម្មវិធី។</span></p>
       <a class="go mac" href="mac.html"><span lang="en">Download</span><span lang="km">ទាញយក</span></a>
     </div>
-    <div class="platform later">
+    <div class="platform">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M9 20h6M12 16v4" stroke-linecap="round"/></svg></div>
-      <h3>Windows</h3>
-      <p class="req">&nbsp;</p>
+      <h3>Windows <span class="badge"><span lang="en">New</span><span lang="km">ថ្មី</span></span></h3>
+      <p class="req"><span lang="en">Windows 10 (1809) or 11, x64</span><span lang="km">Windows 10 (1809) ឬ 11, x64</span></p>
       <p><span lang="en">Khmer and Khmer with Latin letters on your PC's keyboard, with suggestions under your text, as on the Mac.</span><span lang="km">ប្លង់អក្សរខ្មែរ និងខ្មែរដោយអក្សរឡាតាំង លើក្ដារចុចកុំព្យូទ័ររបស់អ្នក ជាមួយពាក្យណែនាំនៅក្រោមអត្ថបទ ដូចនៅលើ Mac។</span></p>
-      <span class="soon"><span lang="en">Coming soon</span><span lang="km">ឆាប់ៗនេះ</span></span>
+      <a class="go mac" href="windows.html"><span lang="en">Download</span><span lang="km">ទាញយក</span></a>
     </div>
   </div>
 </section>
@@ -305,6 +309,7 @@
     <a class="store" href="https://apps.apple.com/us/app/kdam-keyboard/id6834339050"><span><small lang="en">Download on the</small><small lang="km">ទាញយកពី</small>App Store</span></a>
     <a class="store" href="https://play.google.com/store/apps/details?id=akshara.kdam.keyboard"><span><small lang="en">Get it on</small><small lang="km">ទាញយកពី</small>Google Play</span></a>
     <a class="store mac" href="mac.html"><span><small lang="en">Download for</small><small lang="km">ទាញយកសម្រាប់</small>Mac</span></a>
+    <a class="store mac" href="windows.html"><span><small lang="en">Download for</small><small lang="km">ទាញយកសម្រាប់</small>Windows</span></a>
   </div>
 </section>
 
@@ -324,7 +329,7 @@
       root.setAttribute('data-lang', lang);
       root.setAttribute('lang', lang);
       // Links between the landing page and the Mac page keep English when it was chosen.
-      document.querySelectorAll('a[href="./"], a[href^="./?"], a[href="mac.html"], a[href^="mac.html?"]').forEach(function (l) {
+      document.querySelectorAll('a[href="./"], a[href^="./?"], a[href="mac.html"], a[href^="mac.html?"], a[href="windows.html"], a[href^="windows.html?"]').forEach(function (l) {
         var base = l.getAttribute('href').split('?')[0];
         l.setAttribute('href', lang === 'en' ? base + '?lang=en' : base);
       });

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="km" data-lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kdam សម្រាប់ Windows៖ វាយអក្សរខ្មែរលឿន</title>
+<meta name="description" content="Kdam Keyboard for Windows: Khmer on the NiDA layout and Khmer with Latin letters, with word suggestions under your text, in every app. Private: no network, no account.">
+<link rel="icon" href="assets/kdam.svg">
+<link rel="canonical" href="https://12rithy.github.io/windows.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kdam Keyboard">
+<meta property="og:url" content="https://12rithy.github.io/windows.html">
+<meta property="og:title" content="Kdam សម្រាប់ Windows៖ វាយអក្សរខ្មែរលឿន">
+<meta property="og:description" content="Kdam Keyboard for Windows: Khmer on the NiDA layout and Khmer with Latin letters, with word suggestions under your text, in every app. Private: no network, no account.">
+<meta property="og:image" content="https://12rithy.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Kdam Keyboard: type Khmer fast">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  @font-face { font-family: Kantumruy; src: url("assets/KantumruyPro.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+  :root {
+    --cream: #fbf8f3;
+    --text: #1d2340;
+    --muted: #4a4f66;
+    --rule: #eee6da;
+    --card: rgba(255, 255, 255, .86);
+    --badge-bg: #dbe6f7;
+    --badge: #2a4b8d;
+    --accent: #d6455a;
+    --highlight: #f4b9c2;
+    --window: #ffffff;
+    --chrome: #f1ede6;
+    --bar: rgba(246, 244, 240, .96);
+    --key: #ffffff;
+    --shadow: 0 30px 80px rgba(40, 30, 20, .14);
+    --crab: url("assets/crab.png");
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --cream: #17181d;
+      --text: #ecebf2;
+      --muted: #b0b3c3;
+      --rule: #2c2e36;
+      --card: rgba(36, 38, 46, .9);
+      --badge-bg: #23365c;
+      --badge: #b9cdf2;
+      --accent: #e8687b;
+      --highlight: #c8102e;
+      --window: #23252c;
+      --chrome: #2c2e36;
+      --bar: rgba(48, 50, 58, .96);
+      --key: #33353e;
+      --shadow: 0 30px 80px rgba(0, 0, 0, .45);
+      --crab: url("assets/crab-dark.png");
+    }
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--cream); }
+  body {
+    margin: 0; color: var(--text);
+    font: 18px/1.6 Kantumruy, system-ui, -apple-system, "Noto Sans Khmer", sans-serif;
+    position: relative; overflow-x: hidden; isolation: isolate;
+  }
+  /* The crab behind the page, as on the store screenshots: large, faint, cut by the page's edges. */
+  .crabs { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .crabs i { position: absolute; background: var(--crab) center / contain no-repeat; }
+  .crabs .c1 { width: 1150px; height: 1150px; left: -520px; top: 240px; opacity: .17; }
+  .crabs .c2 { width: 950px; height: 950px; right: -430px; top: 2350px; opacity: .13; transform: scaleX(-1) rotate(-6deg); }
+  @media (prefers-color-scheme: dark) { .crabs .c1 { opacity: .22; } .crabs .c2 { opacity: .18; } }
+  @media (max-width: 860px) { .crabs .c1 { width: 820px; height: 820px; left: -420px; top: 380px; } .crabs .c2 { display: none; } }
+  html[data-lang="en"] [lang="km"], html[data-lang="km"] [lang="en"] { display: none; }
+  html[data-lang="km"] body { line-height: 1.75; }
+  a { color: var(--badge); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header { display: flex; align-items: center; gap: 14px; padding: 22px 0; }
+  header .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+  header .brand img { width: 44px; height: 44px; }
+  header nav { margin-left: auto; display: flex; align-items: center; gap: 18px; font-size: .95rem; }
+  header nav a { color: var(--muted); text-decoration: none; }
+  header nav a:hover { color: var(--text); }
+  .langs { display: inline-flex; background: var(--badge-bg); border-radius: 40px; padding: 3px; }
+  .langs button { font: inherit; font-size: .9rem; border: 0; background: none; color: var(--badge); padding: 3px 14px; border-radius: 40px; cursor: pointer; }
+  html[data-lang="en"] .langs [data-set="en"], html[data-lang="km"] .langs [data-set="km"] { background: var(--window); font-weight: 600; }
+
+  .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; padding: 48px 0 72px; }
+  .hero > * { min-width: 0; }
+  .badge { display: inline-block; background: var(--badge-bg); color: var(--badge); font-weight: 600; font-size: .9rem; padding: 4px 16px; border-radius: 40px; margin-bottom: 18px; }
+  h1 { font-size: 3.4rem; line-height: 1.15; margin: 0 0 18px; font-weight: 700; letter-spacing: -.01em; }
+  html[data-lang="km"] h1 { font-size: 3rem; line-height: 1.35; }
+  .lead { font-size: 1.25rem; color: var(--muted); margin: 0 0 30px; }
+  .download {
+    display: inline-flex; align-items: center; gap: 12px; background: var(--accent); color: #fff; text-decoration: none;
+    font-weight: 600; font-size: 1.1rem; padding: 15px 30px; border-radius: 18px; box-shadow: 0 14px 34px rgba(214, 69, 90, .32);
+  }
+  .download:hover { filter: brightness(1.05); }
+  .download svg { width: 22px; height: 22px; }
+  .meta { color: var(--muted); font-size: .92rem; margin: 14px 0 0; }
+  .meta strong { color: var(--text); font-weight: 600; }
+  /* The recommended way, tinted as the home page's special-feature card: the badge's blue. */
+  .winget { margin-top: 26px; font-size: .92rem; color: var(--text); background: var(--badge-bg); border: 1px solid color-mix(in srgb, var(--badge) 22%, transparent); border-radius: 20px; padding: 16px 18px; }
+  .winget .badge { background: var(--badge); color: var(--badge-bg); font-size: .78rem; padding: 2px 12px; margin: 0 0 10px; }
+  .winget p { margin: 0; line-height: 1.55; }
+  .winget pre { background: var(--window); border-color: color-mix(in srgb, var(--badge) 18%, transparent); margin-top: 12px; }
+  .winget .meta { margin-top: 10px; color: var(--text); opacity: .8; }
+  .winget a { color: var(--badge); font-weight: 600; }
+  pre, code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .86rem; }
+  pre { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 12px 16px; margin: 8px 0 0; overflow-x: auto; color: var(--text); }
+
+  /* The illustration: a Windows screen's bottom-right corner (as the Mac page's is its top-right), a window with a word
+     being typed and Kdam's bar under it, the taskbar at its foot: Windows 11's centred icons fall at its left edge. */
+  .desk { position: relative; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow), 0 0 0 8px #fff;
+    background: radial-gradient(120% 90% at 30% 20%, #9db4d6 0%, transparent 60%), radial-gradient(90% 80% at 80% 85%, #c3d2e8 0%, transparent 65%),
+      linear-gradient(160deg, #7f97bd 0%, #a3b7d6 50%, #c4d1e6 100%); }
+  @media (prefers-color-scheme: dark) { .desk { box-shadow: var(--shadow), 0 0 0 1px var(--rule);
+    background: radial-gradient(120% 90% at 30% 20%, #2e4266 0%, transparent 60%), radial-gradient(90% 80% at 80% 85%, #3a4e72 0%, transparent 65%),
+      linear-gradient(160deg, #1d2a42 0%, #2a3a58 50%, #34466a 100%); } }
+  .taskbar { display: flex; align-items: center; height: 48px; padding: 0 8px;
+    background: rgba(238, 241, 246, .92); color: #1b1b1b; font: 12px/1.3 "Segoe UI", system-ui, sans-serif; white-space: nowrap; }
+  @media (prefers-color-scheme: dark) { .taskbar { background: rgba(28, 28, 30, .92); color: #f3f3f3; } }
+  .taskbar svg, .taskbar img { display: block; }
+  .taskbar .pinned { display: flex; gap: 2px; }
+  .taskbar .pinned > span { width: 36px; height: 40px; border-radius: 5px; display: flex; align-items: center; justify-content: center; }
+  .taskbar .pinned .running { position: relative; }
+  .taskbar .pinned .running::after { content: ""; position: absolute; bottom: 2px; left: 50%; width: 6px; height: 3px; margin-left: -3px; border-radius: 2px; background: #8a8d93; }
+  .taskbar .tray { margin-left: auto; display: flex; align-items: center; }
+  .taskbar .tray > span { display: flex; align-items: center; padding: 0 4px; height: 40px; border-radius: 5px; }
+  .taskbar .source { font: 500 13px/1 Kantumruy, sans-serif; }
+  .taskbar .sys { gap: 8px; }
+  .taskbar .clock { flex-direction: column; justify-content: center; align-items: flex-end; text-align: right; }
+  .window { margin: 26px 22px 30px; background: var(--window); border-radius: 16px; box-shadow: 0 22px 50px rgba(30, 20, 10, .3), 0 0 0 1px rgba(0, 0, 0, .06); overflow: visible; }
+  .titlebar { height: 40px; background: var(--chrome); border-radius: 16px 16px 0 0; display: flex; align-items: center; justify-content: flex-end; gap: 22px; padding: 0 18px; }
+  .titlebar i { width: 11px; height: 1.6px; background: #9a948a; }
+  .titlebar i.max { height: 10px; background: none; border: 1.6px solid #9a948a; border-radius: 2px; }
+  @media (prefers-color-scheme: dark) { .titlebar i { background: #8a8c96; } .titlebar i.max { background: none; border-color: #8a8c96; } }
+  .page { padding: 34px 34px 40px; font-size: 1.7rem; line-height: 1.5; position: relative; min-height: 270px; }
+  .page p { margin: 0 0 6px; }
+  .page .soft { color: var(--muted); font-size: 1.05rem; line-height: 1.6; margin-bottom: 22px; }
+  .marked { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+  .caret { display: inline-block; width: 2px; height: 1.15em; background: var(--badge); vertical-align: -.2em; margin-left: 2px; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .bar { position: relative; display: inline-flex; margin-top: 16px; gap: 4px; padding: 5px; border-radius: 10px; background: var(--bar);
+    box-shadow: 0 10px 30px rgba(40, 30, 20, .2), 0 0 0 1px rgba(0, 0, 0, .07); font-size: 1.3rem; }
+  .bar span { padding: 3px 16px; border-radius: 9px; white-space: nowrap; }
+  .bar .on { background: var(--highlight); }
+  @media (prefers-color-scheme: dark) { .bar .on { color: #fff; } }
+
+  section { padding: 56px 0; }
+  h2 { font-size: 2.1rem; line-height: 1.3; margin: 0 0 10px; text-align: center; }
+  .sub { text-align: center; color: var(--muted); margin: 0 auto 38px; max-width: 640px; }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .card { background: var(--card); border-radius: 32px; padding: 34px 36px; box-shadow: var(--shadow); }
+  .card h3 { font-size: 1.35rem; margin: 0 0 8px; line-height: 1.35; }
+  .card p { margin: 0; color: var(--muted); }
+  .card .badge { font-size: .8rem; margin-bottom: 12px; }
+  .demo { margin-top: 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 1.15rem; }
+  .demo .typed { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1rem; border-bottom: 2px solid currentColor; }
+  .demo .arrow { color: var(--muted); }
+  .chip { background: var(--highlight); border-radius: 9px; padding: 2px 14px; }
+  @media (prefers-color-scheme: dark) { .chip { color: #fff; } }
+  kbd { display: inline-block; min-width: 1.8em; text-align: center; font: 600 .82rem/1.6 Kantumruy, system-ui, sans-serif; padding: 1px 8px; margin: 0 1px;
+    background: var(--key); color: var(--text); border-radius: 7px; box-shadow: 0 2px 0 var(--rule), 0 0 0 1px var(--rule); white-space: nowrap; }
+
+  .private { max-width: 760px; margin: 0 auto; text-align: left; }
+  .shield { display: block; width: 72px; height: 84px; margin: 0 auto 14px; }
+  ul.dots { list-style: none; margin: 0; padding: 0; }
+  ul.dots li { padding: 14px 0 14px 38px; position: relative; border-top: 1px solid var(--rule); }
+  ul.dots li:first-child { border-top: 0; }
+  ul.dots li::before { content: ""; position: absolute; left: 4px; top: 25px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); opacity: .8; }
+
+  ol.steps { list-style: none; counter-reset: s; margin: 0 auto; padding: 0; max-width: 760px; }
+  ol.steps li { counter-increment: s; position: relative; padding: 22px 26px 22px 84px; margin-bottom: 14px; background: var(--card); border-radius: 24px; box-shadow: var(--shadow); }
+  ol.steps li::before { content: counter(s); position: absolute; left: 24px; top: 20px; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--badge-bg); color: var(--badge); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .note { max-width: 760px; margin: 18px auto 0; color: var(--muted); font-size: .95rem; text-align: center; }
+
+  .keys { max-width: 760px; margin: 0 auto; background: var(--card); border-radius: 32px; padding: 14px 36px; box-shadow: var(--shadow); }
+  .keys table { width: 100%; border-collapse: collapse; }
+  .keys td { padding: 12px 0; border-top: 1px solid var(--rule); vertical-align: top; }
+  .keys tr:first-child td { border-top: 0; }
+  .keys td:first-child { width: 42%; padding-right: 16px; }
+
+  .faq { max-width: 760px; margin: 0 auto; }
+  details { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); margin-bottom: 14px; padding: 4px 26px; }
+  summary { cursor: pointer; font-weight: 600; padding: 16px 0; list-style: none; position: relative; padding-right: 30px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 0; top: 12px; font-size: 1.5rem; color: var(--accent); }
+  details[open] summary::after { content: "–"; }
+  details > *:not(summary) { color: var(--muted); }
+  details p { margin: 0 0 16px; }
+
+  footer { padding: 44px 0 60px; color: var(--muted); font-size: .9rem; text-align: center; }
+  footer p { margin: 6px 0; }
+  footer code { font-size: .78rem; word-break: break-all; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 20px; }
+    h1 { font-size: 2.6rem; } html[data-lang="km"] h1 { font-size: 2.3rem; }
+    .cards { grid-template-columns: 1fr; }
+    header nav .wide { display: none; }
+    .page { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+<div class="crabs" aria-hidden="true"><i class="c1"></i><i class="c2"></i></div>
+<div class="wrap">
+
+<header>
+  <a class="brand" href="./"><img src="assets/kdam.svg" alt="">Kdam Keyboard</a>
+  <nav>
+    <a class="wide" href="./"><span lang="en">iPhone and Android</span><span lang="km">iPhone និង Android</span></a>
+    <a class="wide" href="mac.html">Mac</a>
+    <a class="wide" href="https://12rithy.github.io/kdam-privacy/"><span lang="en">Privacy</span><span lang="km">ឯកជនភាព</span></a>
+    <span class="langs" role="group" aria-label="Language"><button type="button" data-set="en">English</button><button type="button" data-set="km">ខ្មែរ</button></span>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <span class="badge"><span lang="en">New: for Windows</span><span lang="km">ថ្មី៖ សម្រាប់ Windows</span></span>
+    <h1><span lang="en">Kdam Keyboard for Windows</span><span lang="km">ក្ដារចុច Kdam សម្រាប់ Windows</span></h1>
+    <p class="lead">
+      <span lang="en">Type Khmer fast on your PC: word suggestions right under your text, in every app.</span>
+      <span lang="km">វាយអក្សរខ្មែរលឿននៅលើកុំព្យូទ័រ៖ ពាក្យណែនាំនៅក្រោមអត្ថបទរបស់អ្នក ក្នុងគ្រប់កម្មវិធី។</span>
+    </p>
+    <!-- The setup is a release asset of 12rithy/kdam-windows, the same file winget installs. -->
+    <a class="download" href="https://github.com/12rithy/kdam-windows/releases/download/v1.0.0/Kdam-1.0.0-x64.exe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+      <span lang="en">Download for Windows</span><span lang="km">ទាញយកសម្រាប់ Windows</span>
+    </a>
+    <p class="meta">
+      <span lang="en"><strong>Version 1.0.0</strong> · 13 MB · Windows 10 (1809) or 11 · x64 PCs<br>Free, no ads, no account.</span>
+      <span lang="km"><strong>កំណែ 1.0.0</strong> · 13 MB · Windows 10 (1809) ឬ 11 · កុំព្យូទ័រ x64<br>ឥតគិតថ្លៃ គ្មានការផ្សាយពាណិជ្ជកម្ម គ្មានគណនី។</span>
+    </p>
+    <div class="winget">
+      <!-- Recommended: Kdam has no network to check for updates, and winget brings them with winget upgrade. -->
+      <span class="badge"><span lang="en">Recommended</span><span lang="km">ណែនាំ</span></span>
+      <p><span lang="en">Install with winget, in Terminal or PowerShell, and new versions come with <code>winget upgrade</code>, without coming back to this page.</span><span lang="km">ដំឡើងដោយ winget ក្នុង Terminal ឬ PowerShell នោះកំណែថ្មីៗនឹងមកជាមួយ <code>winget upgrade</code> ដោយមិនចាំបាច់ត្រឡប់មកទំព័រនេះវិញ។</span></p>
+      <pre>winget install SoramitsuKhmer.Kdam</pre>
+      <p class="meta"><span lang="en">winget comes with Windows 11 and recent Windows 10.</span><span lang="km">winget មានស្រាប់ក្នុង Windows 11 និង Windows 10 ថ្មីៗ។</span></p>
+    </div>
+  </div>
+
+  <div class="desk" aria-hidden="true">
+    <div class="window">
+      <div class="titlebar"><i></i><i class="max"></i><i></i></div>
+      <div class="page">
+        <p class="soft"><span lang="en">The word being typed is underlined; Space takes the highlighted one.</span><span lang="km">ពាក្យកំពុងវាយមានបន្ទាត់ពីក្រោម ចុច Space យកពាក្យដែលបានរំលេចឡើង។</span></p>
+        <p>ថ្ងៃនេះ&#8203;ល្អ<span class="marked">ណ</span><span class="caret"></span></p>
+        <div class="bar"><span>ណា</span><span class="on">ណាស់</span><span>ណាមួយ</span></div>
+      </div>
+    </div>
+    <div class="taskbar">
+      <span class="pinned">
+        <span><img src="assets/windows-start.svg" width="20" height="20" alt=""></span>
+        <span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8.3" cy="8.3" r="5.8"/><path d="M12.6 12.6 17.5 17.5"/></svg></span>
+        <span class="running"><img src="assets/edge.svg" width="22" height="22" alt=""></span>
+      </span>
+      <span class="tray">
+        <span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8 6 4l4 4"/></svg></span>
+        <span class="source">ខ្មែរ</span>
+        <span class="sys">
+          <svg width="17" height="14" viewBox="0 0 17 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M1.075 5.075A10.5 10.5 0 0 1 15.925 5.075"/><path d="M3.55 7.55A7 7 0 0 1 13.45 7.55"/><path d="M6.025 10.025A3.5 3.5 0 0 1 10.975 10.025"/><circle cx="8.5" cy="12.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <svg width="17" height="14" viewBox="0 0 17 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M1.5 5h2.6L7.6 2v10L4.1 9H1.5z"/><path d="M10.2 4.8a3.2 3.2 0 0 1 0 4.4"/><path d="M12.4 2.8a6.2 6.2 0 0 1 0 8.4"/></svg>
+        </span>
+        <span class="clock"><span id="win-time">10:42 PM</span><span id="win-date">12/4/2026</span></span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <h2><span lang="en">Made for typing Khmer</span><span lang="km">បង្កើតឡើងសម្រាប់វាយអក្សរខ្មែរ</span></h2>
+  <p class="sub"><span lang="en">The word lists of Kdam Keyboard on the phones, on your PC's keyboard.</span><span lang="km">បញ្ជីពាក្យដូច Kdam Keyboard លើទូរស័ព្ទ នៅលើក្ដារចុចកុំព្យូទ័ររបស់អ្នក។</span></p>
+  <div class="cards">
+    <div class="card">
+      <h3><span lang="en">Khmer on the keys you know</span><span lang="km">ព្យញ្ជនៈខ្មែរលើគ្រាប់ចុចដែលអ្នកស្គាល់</span></h3>
+      <p><span lang="en">The NiDA layout, whatever your PC's own. <kbd>J</kbd> before a consonant writes its subscript. A few letters and Space write the whole word, and <kbd>Backspace</kbd> right after brings back what you typed.</span>
+         <span lang="km">ប្លង់ NiDA មិនថាកុំព្យូទ័ររបស់អ្នកប្រើប្លង់អ្វីក៏ដោយ។ <kbd>J</kbd> មុនព្យញ្ជនៈ ដាក់ជើងរបស់ព្យញ្ជនៈនោះ។ វាយពីរបីអក្សរ ហើយចុច Space បានពាក្យទាំងមូល ហើយ <kbd>Backspace</kbd> ភ្លាមៗ ត្រឡប់ទៅអក្សរដែលអ្នកបានវាយមកវិញ។</span></p>
+      <div class="demo"><span class="typed">ណាស</span><span class="arrow">→</span><span class="chip">ណាស់</span></div>
+    </div>
+    <div class="card">
+      <span class="badge"><span lang="en">Special feature</span><span lang="km">មុខងារពិសេស</span></span>
+      <h3><span lang="en">Khmer with Latin letters</span><span lang="km">ខ្មែរដោយអក្សរឡាតាំង</span></h3>
+      <p><span lang="en">For visitors and learners: type knhom, pick ខ្ញុំ. It's a second keyboard, Kdam: Khmer (Latin).</span>
+         <span lang="km">សម្រាប់ភ្ញៀវទេសចរ និងអ្នករៀន៖ វាយ knhom ហើយជ្រើស ខ្ញុំ។ វាជាក្ដារចុចទីពីរ Kdam: ខ្មែរ (ឡាតាំង)។</span></p>
+      <div class="demo"><span class="typed">knhom</span><span class="arrow">→</span><span class="chip">ខ្ញុំ</span></div>
+    </div>
+    <div class="card">
+      <h3><span lang="en">Emoji and symbols</span><span lang="km">អ៊ីម៉ូជិ និងនិមិត្តសញ្ញា</span></h3>
+      <p><span lang="en"><kbd>Ctrl Alt E</kbd> finds an emoji by its name, in Khmer or English. <kbd>Ctrl Alt S</kbd> opens Khmer digits, punctuation and symbols.</span>
+         <span lang="km"><kbd>Ctrl Alt E</kbd> ស្វែងរកអ៊ីម៉ូជិតាមឈ្មោះ ជាខ្មែរ ឬអង់គ្លេស។ <kbd>Ctrl Alt S</kbd> បើកលេខខ្មែរ វណ្ណយុត្តិ និងនិមិត្តសញ្ញា។</span></p>
+      <div class="demo"><span class="typed">cat</span><span class="arrow">→</span><span class="chip">🐈</span></div>
+    </div>
+    <div class="card">
+      <h3><span lang="en">Your words, from your phone</span><span lang="km">ពាក្យរបស់អ្នក ពីទូរស័ព្ទ</span></h3>
+      <p><span lang="en">Add names and words to My words, with shortcuts that type a longer text. Bring them over from the Android app: export its file there, import it on the PC.</span>
+         <span lang="km">បន្ថែមឈ្មោះ និងពាក្យក្នុង "ពាក្យរបស់ខ្ញុំ" ព្រមទាំងពាក្យកាត់ដែលវាយអត្ថបទវែង។ នាំពាក្យទាំងនោះមកពីកម្មវិធី Android៖ នាំចេញឯកសារនៅទីនោះ ហើយនាំចូលនៅលើកុំព្យូទ័រ។</span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card private">
+    <svg class="shield" viewBox="0 0 120 140"><path d="M60 8 L110 26 V66 C110 100 88 124 60 134 C32 124 10 100 10 66 V26 Z" fill="#dbe6f7" stroke="#2a4b8d" stroke-width="6"/><path d="M38 70 L54 86 L84 52" fill="none" stroke="#2a4b8d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2><span lang="en">Private by design</span><span lang="km">ឯកជនភាពជាគោល</span></h2>
+    <ul class="dots">
+      <li><span lang="en">No internet: Kdam for Windows never connects anywhere.</span><span lang="km">គ្មានអ៊ីនធឺណិត៖ Kdam សម្រាប់ Windows នឹងមិនភ្ជាប់ទៅកន្លែងណាឡើយ។</span></li>
+      <li><span lang="en">Suggestions come from word lists on your PC.</span><span lang="km">ពាក្យណែនាំមកពីបញ្ជីពាក្យនៅលើកុំព្យូទ័ររបស់អ្នក។</span></li>
+      <li><span lang="en">What it learns stays on your PC, never synced to other PCs. Clear it any time.</span><span lang="km">ពាក្យដែលបានរៀននៅតែលើកុំព្យូទ័ររបស់អ្នក មិនធ្វើសមកាលកម្មទៅកុំព្យូទ័រផ្សេងឡើយ។ លុបវាបានគ្រប់ពេល។</span></li>
+      <li><span lang="en">Passwords, PINs and numbers never reach Kdam.</span><span lang="km">ពាក្យសម្ងាត់ លេខ PIN និងលេខ មិនបញ្ជូនទៅដល់ Kdam ឡើយ។</span></li>
+      <li><span lang="en">No ads, no account.</span><span lang="km">គ្មានការផ្សាយពាណិជ្ជកម្ម គ្មានគណនី។</span></li>
+    </ul>
+    <p class="note" style="margin-top:10px"><a href="https://12rithy.github.io/kdam-privacy/"><span lang="en">The privacy policy</span><span lang="km">គោលការណ៍ឯកជនភាព</span></a></p>
+  </div>
+</section>
+
+<section id="install">
+  <h2><span lang="en">Install</span><span lang="km">ដំឡើង</span></h2>
+  <p class="sub"><span lang="en">A minute, once. No restart.</span><span lang="km">តែមួយនាទី ធ្វើតែម្ដងប៉ុណ្ណោះ។ មិនចាំបាច់ចាប់ផ្ដើមឡើងវិញទេ។</span></p>
+  <ol class="steps">
+    <li><span lang="en">Run the winget command above, or open <strong>Kdam-1.0.0-x64.exe</strong>. Windows asks for an administrator, as keyboards are installed for the whole PC.</span><span lang="km">ដំណើរការពាក្យបញ្ជា winget ខាងលើ ឬបើក <strong>Kdam-1.0.0-x64.exe</strong>។ Windows នឹងសុំសិទ្ធិអ្នកគ្រប់គ្រង ព្រោះក្ដារចុចត្រូវដំឡើងសម្រាប់កុំព្យូទ័រទាំងមូល។</span></li>
+    <li><span lang="en">The installer adds <strong>Kdam: Khmer</strong> and <strong>Kdam: Khmer (Latin)</strong> to your languages and starts Kdam.</span><span lang="km">កម្មវិធីដំឡើងបន្ថែម <strong>Kdam: ខ្មែរ</strong> និង <strong>Kdam: ខ្មែរ (ឡាតាំង)</strong> ទៅក្នុងភាសារបស់អ្នក ហើយបើក Kdam។</span></li>
+    <li><span lang="en">Switch to Kdam with <kbd>⊞ Win Space</kbd> or the language button on the taskbar, and type.</span><span lang="km">ប្ដូរទៅ Kdam ដោយ <kbd>⊞ Win Space</kbd> ឬប៊ូតុងភាសានៅលើរបារភារកិច្ច ហើយចាប់ផ្ដើមវាយ។</span></li>
+  </ol>
+  <p class="note"><span lang="en">Kdam's icon in the notification area opens its settings and My words.</span><span lang="km">រូបតំណាង Kdam នៅក្នុងតំបន់ជូនដំណឹង បើកការកំណត់ និង "ពាក្យរបស់ខ្ញុំ"។</span></p>
+</section>
+
+<section>
+  <h2><span lang="en">"Windows protected your PC"</span><span lang="km">"Windows protected your PC"</span></h2>
+  <p class="sub"><span lang="en">Kdam's installer isn't signed yet, so Windows warns about it when it's opened from a download.</span><span lang="km">កម្មវិធីដំឡើង Kdam មិនទាន់មានហត្ថលេខាឌីជីថលនៅឡើយទេ ដូច្នេះ Windows នឹងព្រមាន ពេលអ្នកបើកវាបន្ទាប់ពីទាញយក។</span></p>
+  <ol class="steps">
+    <li><span lang="en">SmartScreen says <strong>Windows protected your PC</strong>: click <strong>More info</strong>, then <strong>Run anyway</strong>.</span><span lang="km">SmartScreen បង្ហាញ <strong>Windows protected your PC</strong>៖ ចុច <strong>More info</strong> រួចចុច <strong>Run anyway</strong>។</span></li>
+    <li><span lang="en">The administrator prompt says <strong>Unknown publisher</strong>: check it names Kdam-1.0.0-x64.exe, then <strong>Yes</strong>.</span><span lang="km">ផ្ទាំងសុំសិទ្ធិអ្នកគ្រប់គ្រងបង្ហាញ <strong>Unknown publisher</strong>៖ ពិនិត្យថាវាបង្ហាញឈ្មោះ Kdam-1.0.0-x64.exe រួចចុច <strong>Yes</strong>។</span></li>
+  </ol>
+  <p class="note"><span lang="en">To check the download, compare <code>Get-FileHash .\Kdam-1.0.0-x64.exe</code> in PowerShell with the SHA-256 at the foot of this page. winget checks it for you. On a PC with Smart App Control on (some newly set up Windows 11 PCs), Windows blocks unsigned installers outright: Kdam can't be installed there until it's signed.</span><span lang="km">ដើម្បីពិនិត្យឯកសារដែលបានទាញយក សូមប្រៀបធៀប <code>Get-FileHash .\Kdam-1.0.0-x64.exe</code> ក្នុង PowerShell ជាមួយ SHA-256 នៅខាងក្រោមទំព័រនេះ។ winget ពិនិត្យវាជូនអ្នកដោយស្វ័យប្រវត្តិ។ នៅលើកុំព្យូទ័រដែលបើក Smart App Control (កុំព្យូទ័រ Windows 11 ខ្លះដែលទើបដំឡើងថ្មី) Windows រារាំងកម្មវិធីដំឡើងដែលគ្មានហត្ថលេខាទាំងស្រុង៖ មិនអាចដំឡើង Kdam នៅទីនោះបានទេ រហូតដល់វាមានហត្ថលេខា។</span></p>
+</section>
+
+<section>
+  <h2><span lang="en">Keys</span><span lang="km">គ្រាប់ចុច</span></h2>
+  <p class="sub"><span lang="en">The bar's highlighted word is the middle one.</span><span lang="km">ពាក្យដែលបានរំលេចឡើងលើរបារ គឺពាក្យនៅកណ្ដាល។</span></p>
+  <div class="keys"><table>
+    <tr><td><kbd>Space</kbd></td><td><span lang="en">Takes the highlighted word</span><span lang="km">យកពាក្យដែលបានរំលេចឡើង</span></td></tr>
+    <tr><td><kbd>Space</kbd> <kbd>Space</kbd></td><td><span lang="en">A space</span><span lang="km">ដកឃ្លា</span></td></tr>
+    <tr><td><kbd>Backspace</kbd> <span lang="en">right after</span><span lang="km">ភ្លាមៗ</span></td><td><span lang="en">Brings back what you typed</span><span lang="km">ត្រឡប់ទៅអក្សរដែលអ្នកបានវាយមកវិញ</span></td></tr>
+    <tr><td><kbd>Ctrl Alt 1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td><span lang="en">Picks a word on the bar, left to right</span><span lang="km">ជ្រើសពាក្យលើរបារ ពីឆ្វេងទៅស្ដាំ</span></td></tr>
+    <tr><td><kbd>J</kbd> <span lang="en">then a consonant</span><span lang="km">រួចព្យញ្ជនៈ</span></td><td><span lang="en">Its subscript</span><span lang="km">ដាក់ជើងរបស់ព្យញ្ជនៈនោះ</span></td></tr>
+    <tr><td><kbd>Ctrl Alt I</kbd></td><td><span lang="en">Independent vowels</span><span lang="km">ស្រៈពេញតួ</span></td></tr>
+    <tr><td><kbd>Ctrl Alt E</kbd></td><td><span lang="en">Emoji search</span><span lang="km">ស្វែងរកអ៊ីម៉ូជិ</span></td></tr>
+    <tr><td><kbd>Ctrl Alt S</kbd></td><td><span lang="en">Symbols</span><span lang="km">និមិត្តសញ្ញា</span></td></tr>
+    <tr><td><kbd>Caps Lock</kbd></td><td><span lang="en">English letters while it's on</span><span lang="km">អក្សរអង់គ្លេស ពេលវាបើក</span></td></tr>
+    <tr><td><kbd>⊞ Win Space</kbd></td><td><span lang="en">The next keyboard</span><span lang="km">ក្ដារចុចបន្ទាប់</span></td></tr>
+  </table></div>
+  <p class="note"><span lang="en">Kdam's shortcuts take <kbd>Ctrl Alt</kbd>, so apps keep their own <kbd>Alt</kbd> menus.</span><span lang="km">ផ្លូវកាត់របស់ Kdam ប្រើ <kbd>Ctrl Alt</kbd> ដូច្នេះកម្មវិធីនានានៅតែប្រើម៉ឺនុយ <kbd>Alt</kbd> របស់ខ្លួនបាន។</span></p>
+</section>
+
+<section>
+  <h2><span lang="en">Questions</span><span lang="km">សំណួរ</span></h2>
+  <div class="faq" style="margin-top:30px">
+    <details>
+      <summary><span lang="en">How do I update?</span><span lang="km">តើធ្វើបច្ចុប្បន្នភាពយ៉ាងដូចម្ដេច?</span></summary>
+      <p><span lang="en">With winget (recommended): run <code>winget upgrade SoramitsuKhmer.Kdam</code>, or <code>winget upgrade --all</code> with your other apps. Without it, download the new version from this page and run it over the old one. No restart, and no apps to close: apps already open keep the old version until they're closed. Kdam never checks for updates itself: it has no network.</span>
+         <span lang="km">ដោយ winget (ណែនាំ)៖ ដំណើរការ <code>winget upgrade SoramitsuKhmer.Kdam</code> ឬ <code>winget upgrade --all</code> រួមជាមួយកម្មវិធីផ្សេងទៀតរបស់អ្នក។ បើគ្មាន winget ទេ សូមទាញយកកំណែថ្មីពីទំព័រនេះ ហើយដំឡើងពីលើកំណែចាស់។ មិនចាំបាច់ចាប់ផ្ដើមឡើងវិញ ឬបិទកម្មវិធីណាទេ៖ កម្មវិធីដែលកំពុងបើក នៅប្រើកំណែចាស់រហូតដល់ពេលបិទ។ Kdam មិនពិនិត្យរកកំណែថ្មីដោយខ្លួនឯងទេ ព្រោះមិនប្រើប្រាស់បណ្ដាញ។</span></p>
+    </details>
+    <details>
+      <summary><span lang="en">Can it type English?</span><span lang="km">តើវាវាយអង់គ្លេសបានទេ?</span></summary>
+      <p><span lang="en">Kdam types Khmer and Khmer with Latin letters. For English, keep Windows' own English keyboard beside it and switch with <kbd>⊞ Win Space</kbd>, or turn on Caps Lock for a few English letters.</span>
+         <span lang="km">Kdam វាយខ្មែរ និងខ្មែរដោយអក្សរឡាតាំង។ សម្រាប់អង់គ្លេស សូមរក្សាក្ដារចុចអង់គ្លេសរបស់ Windows ហើយប្ដូរដោយ <kbd>⊞ Win Space</kbd> ឬបើក Caps Lock សម្រាប់អក្សរអង់គ្លេសពីរបីតួ។</span></p>
+    </details>
+    <details>
+      <summary><span lang="en">Why does Windows warn about the installer?</span><span lang="km">ហេតុអ្វី Windows ព្រមានអំពីកម្មវិធីដំឡើង?</span></summary>
+      <p><span lang="en">Windows warns about installers without a code-signing certificate's signature, and Kdam's isn't signed yet. It will be. Meanwhile, check the download's SHA-256 (at the foot of this page), or install with winget, which checks it for you.</span>
+         <span lang="km">Windows ព្រមានអំពីកម្មវិធីដំឡើងដែលគ្មានហត្ថលេខាពីវិញ្ញាបនបត្រ ហើយកម្មវិធីដំឡើង Kdam មិនទាន់មានហត្ថលេខានៅឡើយទេ។ ហត្ថលេខានឹងមាននាពេលខាងមុខ។ អំឡុងពេលនេះ សូមពិនិត្យ SHA-256 របស់ឯកសារដែលបានទាញយក (នៅខាងក្រោមទំព័រនេះ) ឬដំឡើងដោយ winget ដែលពិនិត្យវាជូនអ្នក។</span></p>
+    </details>
+    <details>
+      <summary><span lang="en">Does it work on an ARM PC?</span><span lang="km">តើវាដំណើរការលើកុំព្យូទ័រ ARM ទេ?</span></summary>
+      <p><span lang="en">Not yet: Kdam for Windows needs an x64 PC (Intel or AMD) with Windows 10 (1809) or 11. It types in 64-bit and 32-bit apps alike.</span>
+         <span lang="km">មិនទាន់ទេ៖ Kdam សម្រាប់ Windows ត្រូវការកុំព្យូទ័រ x64 (Intel ឬ AMD) ដែលមាន Windows 10 (1809) ឬ 11។ វាយបានទាំងក្នុងកម្មវិធី 64-bit និង 32-bit។</span></p>
+    </details>
+    <details>
+      <summary><span lang="en">How do I uninstall it?</span><span lang="km">តើលុបវាចេញយ៉ាងដូចម្ដេច?</span></summary>
+      <p><span lang="en">Settings ▸ Apps ▸ Installed apps ▸ Kdam Keyboard ▸ Uninstall, or <code>winget uninstall SoramitsuKhmer.Kdam</code>. It asks whether to delete what Kdam learned, your My words and its settings too.</span>
+         <span lang="km">Settings ▸ Apps ▸ Installed apps ▸ Kdam Keyboard ▸ Uninstall ឬ <code>winget uninstall SoramitsuKhmer.Kdam</code>។ វានឹងសួរថា តើត្រូវលុបពាក្យដែល Kdam បានរៀន "ពាក្យរបស់ខ្ញុំ" និងការកំណត់របស់វាផងដែរឬទេ។</span></p>
+    </details>
+    <details>
+      <summary><span lang="en">Something doesn't work in an app</span><span lang="km">មានអ្វីមិនដំណើរការក្នុងកម្មវិធីណាមួយ</span></summary>
+      <p><span lang="en">Write to <a href="mailto:kdam.kb@proton.me">kdam.kb@proton.me</a>, in Khmer or English: the app's name, your Windows version, and what you typed and saw. Please don't send anything private you typed.</span>
+         <span lang="km">សរសេរមក <a href="mailto:kdam.kb@proton.me">kdam.kb@proton.me</a> ជាខ្មែរ ឬអង់គ្លេស៖ ឈ្មោះកម្មវិធី កំណែ Windows របស់អ្នក និងអ្វីដែលអ្នកបានវាយ និងបានឃើញ។ សូមកុំផ្ញើអ្វីដែលឯកជនដែលអ្នកបានវាយ។</span></p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <p><span lang="en">Also on iPhone, Android and Mac.</span><span lang="km">មានលើ iPhone, Android និង Mac ផងដែរ។</span>
+    <a href="https://apps.apple.com/us/app/kdam-keyboard/id6834339050">App Store</a> ·
+    <a href="https://play.google.com/store/apps/details?id=akshara.kdam.keyboard">Google Play</a> ·
+    <a href="mac.html">Mac</a> ·
+    <a href="https://12rithy.github.io/kdam-privacy/support.html"><span lang="en">Support</span><span lang="km">ជំនួយ</span></a> ·
+    <a href="https://12rithy.github.io/kdam-privacy/"><span lang="en">Privacy policy</span><span lang="km">គោលការណ៍ឯកជនភាព</span></a> ·
+    <a href="mailto:kdam.kb@proton.me">kdam.kb@proton.me</a></p>
+  <p>Kdam-1.0.0-x64.exe SHA-256: <code>506c0619092803803f33aac1489814d1d60c3d12ee85576703ea68b654af762c</code></p>
+  <p><span lang="en">Set in Kantumruy Pro (SIL Open Font License).</span><span lang="km">ពុម្ពអក្សរ Kantumruy Pro (SIL Open Font License)។</span></p>
+</footer>
+
+</div>
+<script>
+  // The page's language: Khmer, or English with ?lang=en (the switch at the top). Nothing is stored or sent.
+  (function () {
+    var root = document.documentElement;
+    function set(lang) {
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang);
+      // Links between the site's pages keep English when it was chosen.
+      document.querySelectorAll('a[href="./"], a[href^="./?"], a[href="mac.html"], a[href^="mac.html?"], a[href="windows.html"], a[href^="windows.html?"]').forEach(function (l) {
+        var base = l.getAttribute('href').split('?')[0];
+        l.setAttribute('href', lang === 'en' ? base + '?lang=en' : base);
+      });
+      document.title = lang === 'km' ? 'Kdam សម្រាប់ Windows៖ វាយខ្មែរលឿន' : 'Kdam for Windows: type Khmer fast';
+    }
+    var asked = new URLSearchParams(location.search).get('lang');
+    set(asked === 'en' ? 'en' : 'km');
+    document.querySelectorAll('.langs button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var lang = b.getAttribute('data-set');
+        set(lang);
+        history.replaceState(null, '', '?lang=' + lang + location.hash);
+      });
+    });
+  })();
+</script>
+<script>
+  // The mock taskbar shows the visitor's own time and date, as Windows does, updated each minute.
+  (function () {
+    var time = document.getElementById('win-time'), date = document.getElementById('win-date');
+    function tick() {
+      var now = new Date();
+      time.textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      date.textContent = now.toLocaleDateString();
+      setTimeout(tick, 60000 - now.getSeconds() * 1000 - now.getMilliseconds());
+    }
+    tick();
+  })();
+</script>
+</body>
+</html>
